@@ -1,0 +1,37 @@
+{
+  "sectionTag": "Our Services",
+  "title": "Comprehensive Care Solutions",
+  "description": "We offer a wide range of specialized treatments and therapies to help you achieve optimal physical health and wellness.",
+  "items": [
+    {
+      "icon": "🏥",
+      "title": "Physical Therapy",
+      "description": "Evidence-based treatments for pain relief, injury recovery, and improved mobility tailored to your specific condition."
+    },
+    {
+      "icon": "💪",
+      "title": "Sports Rehabilitation",
+      "description": "Specialized programs for athletes to recover from injuries and enhance performance through targeted exercises."
+    },
+    {
+      "icon": "⏰",
+      "title": "Chronic Pain Management",
+      "description": "Long-term strategies and treatments to manage chronic pain conditions and improve your quality of life."
+    },
+    {
+      "icon": "🛡️",
+      "title": "Post-Surgery Recovery",
+      "description": "Comprehensive rehabilitation programs to help you recover faster and regain full function after surgery."
+    },
+    {
+      "icon": "💻",
+      "title": "Virtual Sessions",
+      "description": "Convenient online therapy sessions from the comfort of your home with the same expert care and attention."
+    },
+    {
+      "icon": "❤️",
+      "title": "Wellness Programs",
+      "description": "Holistic wellness plans combining exercise, nutrition guidance, and lifestyle modifications for overall health."
+    }
+  ]
+}

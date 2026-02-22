@@ -1,0 +1,94 @@
+backend:
+  name: git-gateway
+  branch: main
+
+media_folder: "images"
+public_folder: "/images"
+
+collections:
+  - name: "site_settings"
+    label: "Site Settings"
+    files:
+      - label: "Hero Section"
+        name: "hero"
+        file: "data/hero.json"
+        fields:
+          - {label: "Title", name: "title", widget: "string"}
+          - {label: "Description", name: "description", widget: "text"}
+          - {label: "Primary Button Text", name: "primaryButtonText", widget: "string"}
+          - {label: "Primary Button Link", name: "primaryButtonLink", widget: "string"}
+          - {label: "Secondary Button Text", name: "secondaryButtonText", widget: "string"}
+          - {label: "Secondary Button Link", name: "secondaryButtonLink", widget: "string"}
+          - label: "Stats"
+            name: "stats"
+            widget: "list"
+            fields:
+              - {label: "Number", name: "number", widget: "string"}
+              - {label: "Label", name: "label", widget: "string"}
+
+      - label: "Services"
+        name: "services"
+        file: "data/services.json"
+        fields:
+          - {label: "Section Tag", name: "sectionTag", widget: "string"}
+          - {label: "Section Title", name: "title", widget: "string"}
+          - {label: "Section Description", name: "description", widget: "text"}
+          - label: "Service Items"
+            name: "items"
+            widget: "list"
+            fields:
+              - {label: "Icon", name: "icon", widget: "string"}
+              - {label: "Title", name: "title", widget: "string"}
+              - {label: "Description", name: "description", widget: "text"}
+
+      - label: "About Us"
+        name: "about"
+        file: "data/about.json"
+        fields:
+          - {label: "Section Tag", name: "sectionTag", widget: "string"}
+          - {label: "Section Title", name: "title", widget: "string"}
+          - {label: "Paragraph 1", name: "paragraph1", widget: "text"}
+          - {label: "Paragraph 2", name: "paragraph2", widget: "text"}
+          - label: "Features"
+            name: "features"
+            widget: "list"
+            fields:
+              - {label: "Title", name: "title", widget: "string"}
+              - {label: "Description", name: "description", widget: "string"}
+
+      - label: "Our Approach"
+        name: "approach"
+        file: "data/approach.json"
+        fields:
+          - {label: "Section Tag", name: "sectionTag", widget: "string"}
+          - {label: "Section Title", name: "title", widget: "string"}
+          - {label: "Section Description", name: "description", widget: "text"}
+          - label: "Steps"
+            name: "steps"
+            widget: "list"
+            fields:
+              - {label: "Number", name: "number", widget: "number"}
+              - {label: "Title", name: "title", widget: "string"}
+              - {label: "Subtitle", name: "subtitle", widget: "string"}
+              - {label: "Description", name: "description", widget: "text"}
+
+      - label: "CTA Section"
+        name: "cta"
+        file: "data/cta.json"
+        fields:
+          - {label: "Title", name: "title", widget: "string"}
+          - {label: "Description", name: "description", widget: "text"}
+          - {label: "Button Text", name: "buttonText", widget: "string"}
+          - {label: "Button Link", name: "buttonLink", widget: "string"}
+
+      - label: "Contact Info"
+        name: "contact"
+        file: "data/contact.json"
+        fields:
+          - {label: "Phone", name: "phone", widget: "string"}
+          - {label: "Email", name: "email", widget: "string"}
+          - {label: "Hours", name: "hours", widget: "string"}
+          - {label: "Facebook URL", name: "facebook", widget: "string", required: false}
+          - {label: "Twitter URL", name: "twitter", widget: "string", required: false}
+          - {label: "Instagram URL", name: "instagram", widget: "string", required: false}
+          - {label: "LinkedIn URL", name: "linkedin", widget: "string", required: false}

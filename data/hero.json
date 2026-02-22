@@ -1,0 +1,22 @@
+{
+  "title": "Your Journey to Peak Physical Health Starts Here",
+  "description": "Experience personalized physiotherapy and wellness programs designed to help you move better, feel stronger, and live life to the fullest.",
+  "primaryButtonText": "Book Consultation",
+  "primaryButtonLink": "#contact",
+  "secondaryButtonText": "Explore Services",
+  "secondaryButtonLink": "#services",
+  "stats": [
+    {
+      "number": "10K+",
+      "label": "Patients Treated"
+    },
+    {
+      "number": "98%",
+      "label": "Success Rate"
+    },
+    {
+      "number": "15+",
+      "label": "Expert Therapists"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "sectionTag": "About Us",
+  "title": "Your Partners in Health and Recovery",
+  "paragraph1": "At PEAQ, we believe everyone deserves access to exceptional physical therapy and wellness care. Founded by a team of experienced physiotherapists and healthcare professionals, we're committed to delivering personalized treatment that addresses your unique needs.",
+  "paragraph2": "Our mission is to empower individuals to achieve their peak physical potential through evidence-based care, cutting-edge technology, and compassionate support.",
+  "features": [
+    {
+      "title": "Certified Experts",
+      "description": "Licensed therapists with 10+ years experience"
+    },
+    {
+      "title": "24/7 Support",
+      "description": "Always available when you need us"
+    },
+    {
+      "title": "Personalized Plans",
+      "description": "Treatment tailored to your goals"
+    },
+    {
+      "title": "Virtual Options",
+      "description": "Care from the comfort of home"
+    }
+  ]
+}

@@ -1,0 +1,1568 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PEAQ - Personalized Physical Therapy & Wellness</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      :root {
+        /* Primary Blue Colors - Matching PEAQ Logo */
+        --primary-blue: #2E7FD8;
+        --primary-dark: #1A2332;
+        --primary-light: #5BA3F5;
+        --primary-blue-dark: #1A4E8C;
+
+        /* Accent Colors */
+        --accent-blue: #4A90E2;
+        --accent-light-blue: #E8F3FF;
+        --accent-silver: #94a3b8;
+
+        /* Backgrounds */
+        --bg-light: #F8FBFF;
+        --bg-white: #ffffff;
+        --bg-gray: #E8F3FF;
+
+        /* Text Colors */
+        --text-dark: #1A2332;
+        --text-gray: #5A6C7D;
+        --text-light: #94a3b8;
+
+        /* Utilities */
+        --border-light: #e2e8f0;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family: 'Inter', sans-serif;
+        color: var(--text-dark);
+        line-height: 1.6;
+      }
+
+      /* Navigation */
+      .navbar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        background: var(--bg-white);
+        padding: 1rem 5%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        z-index: 1000;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+      }
+
+      .logo {
+        display: flex;
+        align-items: center;
+        text-decoration: none;
+      }
+
+      .logo img {
+        height: 70px;
+        width: auto;
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 2.5rem;
+        list-style: none;
+      }
+
+      .nav-links a {
+        text-decoration: none;
+        color: var(--text-dark);
+        font-weight: 500;
+        font-size: 0.95rem;
+        transition: color 0.3s ease;
+      }
+
+      .nav-links a:hover {
+        color: var(--primary-blue);
+      }
+
+      .nav-cta {
+        background: var(--primary-blue);
+        color: white;
+        padding: 0.75rem 1.5rem;
+        border-radius: 8px;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 0.95rem;
+        transition: all 0.3s ease;
+      }
+
+      .nav-cta:hover {
+        background: var(--primary-teal-dark);
+        transform: translateY(-2px);
+      }
+
+      /* Hero Section */
+      .hero {
+        background: linear-gradient(135deg, rgba(46, 127, 216, 0.95), rgba(91, 163, 245, 0.95)),
+                    url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800"><rect fill="%23f0f8ff" width="1200" height="800"/></svg>');
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        color: var(--bg-white);
+        padding: 8rem 5% 4rem;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .hero::before {
+        content: '';
+        position: absolute;
+        top: -50%;
+        right: -10%;
+        width: 600px;
+        height: 600px;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 50%;
+        animation: float 6s ease-in-out infinite;
+      }
+
+      .hero::after {
+        content: '';
+        position: absolute;
+        bottom: -30%;
+        left: -5%;
+        width: 400px;
+        height: 400px;
+        background: rgba(255, 255, 255, 0.08);
+        border-radius: 50%;
+        animation: float 8s ease-in-out infinite reverse;
+      }
+
+      @keyframes float {
+        0%, 100% { transform: translateY(0px); }
+        50% { transform: translateY(-30px); }
+      }
+
+      .hero-container {
+        max-width: 900px;
+        position: relative;
+        z-index: 1;
+        margin: 0 auto;
+      }
+
+      .hero-content h1 {
+        font-size: 3.5rem;
+        font-weight: 700;
+        line-height: 1.2;
+        margin-bottom: 1.5rem;
+        text-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      }
+
+      .hero-content p {
+        font-size: 1.3rem;
+        margin-bottom: 2.5rem;
+        color: rgba(255, 255, 255, 0.95);
+        line-height: 1.8;
+      }
+
+      .hero-buttons {
+        display: flex;
+        gap: 1.5rem;
+        justify-content: center;
+        flex-wrap: wrap;
+        margin-bottom: 3rem;
+      }
+
+      .btn-primary {
+        background: var(--bg-white);
+        color: var(--primary-blue);
+        padding: 1rem 3rem;
+        border-radius: 50px;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 1.1rem;
+        transition: all 0.3s ease;
+        display: inline-block;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+      }
+
+      .btn-primary:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 6px 25px rgba(0, 0, 0, 0.2);
+      }
+
+      .btn-secondary {
+        background: transparent;
+        color: var(--bg-white);
+        padding: 1rem 3rem;
+        border-radius: 50px;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 1.1rem;
+        border: 2px solid var(--bg-white);
+        transition: all 0.3s ease;
+      }
+
+      .btn-secondary:hover {
+        background: var(--bg-white);
+        color: var(--primary-blue);
+        transform: translateY(-3px);
+      }
+
+      .hero-stats {
+        display: flex;
+        gap: 3rem;
+        justify-content: center;
+      }
+
+      .stat-item {
+        text-align: center;
+      }
+
+      .stat-number {
+        font-size: 2rem;
+        font-weight: 800;
+        color: var(--bg-white);
+      }
+
+      .stat-label {
+        font-size: 0.9rem;
+        color: rgba(255, 255, 255, 0.9);
+      }
+
+      /* Services Section */
+      .services {
+        padding: 100px 5%;
+        background: var(--bg-white);
+      }
+
+      .section-container {
+        max-width: 1400px;
+        margin: 0 auto;
+      }
+
+      .section-header {
+        text-align: center;
+        margin-bottom: 4rem;
+      }
+
+      .section-tag {
+        display: inline-block;
+        background: var(--bg-light);
+        color: var(--primary-blue);
+        padding: 0.5rem 1rem;
+        border-radius: 50px;
+        font-size: 0.875rem;
+        font-weight: 600;
+        margin-bottom: 1rem;
+      }
+
+      .section-header h2 {
+        font-size: 2.75rem;
+        font-weight: 800;
+        color: var(--primary-dark);
+        margin-bottom: 1rem;
+      }
+
+      .section-header p {
+        font-size: 1.125rem;
+        color: var(--text-gray);
+        max-width: 600px;
+        margin: 0 auto;
+      }
+
+      .services-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 2rem;
+      }
+
+      .service-card {
+        background: var(--bg-white);
+        border: 1px solid #e5e7eb;
+        border-radius: 16px;
+        padding: 2.5rem;
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .service-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 4px;
+        background: linear-gradient(
+          90deg,
+          var(--primary-blue),
+          var(--accent-blue)
+        );
+        transform: scaleX(0);
+        transition: transform 0.3s ease;
+      }
+
+      .service-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        border-color: var(--primary-light);
+      }
+
+      .service-card:hover::before {
+        transform: scaleX(1);
+      }
+
+      .service-icon {
+        width: 60px;
+        height: 60px;
+        background: var(--bg-light);
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 1.5rem;
+      }
+
+      .service-icon svg {
+        width: 30px;
+        height: 30px;
+        color: var(--primary-blue);
+      }
+
+      .service-card h3 {
+        font-size: 1.25rem;
+        font-weight: 700;
+        color: var(--primary-dark);
+        margin-bottom: 0.75rem;
+      }
+
+      .service-card p {
+        color: var(--text-gray);
+        font-size: 0.95rem;
+        line-height: 1.7;
+      }
+
+      /* About Section */
+      .about {
+        padding: 100px 5%;
+        background: linear-gradient(135deg, #E8F3FF 0%, #F8FBFF 100%);
+        color: var(--text-dark);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .about::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        right: 0;
+        width: 50%;
+        height: 100%;
+        background: radial-gradient(
+          circle at right,
+          rgba(46, 127, 216, 0.08),
+          transparent 70%
+        );
+        pointer-events: none;
+      }
+
+      .about-container {
+        max-width: 1400px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 4rem;
+        align-items: center;
+      }
+
+      .about-image-placeholder {
+        width: 100%;
+        aspect-ratio: 1;
+        max-width: 500px;
+        background: linear-gradient(
+          145deg,
+          rgba(46, 127, 216, 0.15),
+          rgba(91, 163, 245, 0.08)
+        );
+        border-radius: 24px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        border: 2px solid rgba(46, 127, 216, 0.15);
+        backdrop-filter: blur(10px);
+      }
+
+      .about-image-placeholder svg {
+        width: 100px;
+        height: 100px;
+        opacity: 0.4;
+        margin-bottom: 1rem;
+        color: var(--primary-blue);
+      }
+
+      .about-image-placeholder span {
+        opacity: 0.6;
+        font-size: 1rem;
+        color: var(--primary-blue);
+      }
+
+      .about-content .section-tag {
+        background: rgba(46, 127, 216, 0.1);
+        color: var(--primary-blue);
+      }
+
+      .about-content h2 {
+        font-size: 2.75rem;
+        font-weight: 800;
+        margin-bottom: 1.5rem;
+        color: var(--primary-dark);
+      }
+
+      .about-content p {
+        font-size: 1.1rem;
+        color: var(--text-gray);
+        margin-bottom: 1.5rem;
+        line-height: 1.8;
+      }
+
+      .about-features {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1.5rem;
+        margin-top: 2rem;
+      }
+
+      .about-feature {
+        display: flex;
+        align-items: flex-start;
+        gap: 1rem;
+      }
+
+      .about-feature-icon {
+        width: 40px;
+        height: 40px;
+        background: linear-gradient(135deg, var(--primary-blue), var(--primary-light));
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+
+      .about-feature-icon svg {
+        width: 20px;
+        height: 20px;
+        color: white;
+      }
+
+      .about-feature-text h4 {
+        font-size: 1rem;
+        font-weight: 600;
+        margin-bottom: 0.25rem;
+        color: var(--primary-dark);
+      }
+
+      .about-feature-text p {
+        font-size: 0.875rem;
+        margin-bottom: 0;
+        color: var(--text-gray);
+      }
+
+      /* Approach Section */
+      .approach {
+        padding: 100px 5%;
+        background: var(--bg-light);
+      }
+
+      .approach-steps {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 2rem;
+        margin-top: 3rem;
+      }
+
+      .approach-step {
+        background: var(--bg-white);
+        border-radius: 16px;
+        padding: 2rem;
+        text-align: center;
+        position: relative;
+        transition: all 0.3s ease;
+      }
+
+      .approach-step:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.08);
+      }
+
+      .step-number {
+        width: 50px;
+        height: 50px;
+        background: linear-gradient(145deg, var(--primary-light), var(--primary-blue));
+        color: white;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.25rem;
+        font-weight: 700;
+        margin: 0 auto 1.5rem;
+        box-shadow: 0 4px 15px rgba(46, 127, 216, 0.3);
+      }
+
+      .approach-step h3 {
+        font-size: 1.15rem;
+        font-weight: 700;
+        color: var(--primary-dark);
+        margin-bottom: 0.5rem;
+      }
+
+      .approach-step .step-subtitle {
+        font-size: 0.875rem;
+        color: var(--primary-blue);
+        font-weight: 600;
+        margin-bottom: 1rem;
+      }
+
+      .approach-step p {
+        font-size: 0.9rem;
+        color: var(--text-gray);
+        line-height: 1.7;
+      }
+
+      .step-connector {
+        position: absolute;
+        top: 25px;
+        right: -1rem;
+        width: 2rem;
+        height: 2px;
+        background: var(--accent-blue);
+      }
+
+      .approach-step:last-child .step-connector {
+        display: none;
+      }
+
+      /* CTA Section */
+      .cta {
+        padding: 80px 5%;
+        background: linear-gradient(135deg, rgba(46, 127, 216, 0.95), rgba(91, 163, 245, 0.95));
+        text-align: center;
+        color: white;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .cta::before {
+        content: '';
+        position: absolute;
+        top: -50%;
+        left: -20%;
+        width: 60%;
+        height: 200%;
+        background: radial-gradient(
+          circle,
+          rgba(255, 255, 255, 0.1) 0%,
+          transparent 60%
+        );
+        pointer-events: none;
+      }
+
+      .cta h2 {
+        font-size: 2.5rem;
+        font-weight: 800;
+        margin-bottom: 1rem;
+      }
+
+      .cta p {
+        font-size: 1.2rem;
+        opacity: 0.95;
+        margin-bottom: 2rem;
+        max-width: 600px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .cta .btn-primary {
+        background: white;
+        color: var(--primary-blue);
+      }
+
+      .cta .btn-primary:hover {
+        background: rgba(255, 255, 255, 0.95);
+        transform: translateY(-3px);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+      }
+
+      /* Footer */
+      .footer {
+        background: #2C3E50;
+        color: white;
+        padding: 60px 5% 30px;
+      }
+
+      .footer-container {
+        max-width: 1400px;
+        margin: 0 auto;
+      }
+
+      .footer-top {
+        display: grid;
+        grid-template-columns: 2fr 1fr 1fr 1fr;
+        gap: 3rem;
+        padding-bottom: 3rem;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      .footer-brand .logo {
+        margin-bottom: 1rem;
+      }
+
+      .footer-brand .logo img {
+        height: 60px;
+        filter: brightness(0) invert(1);
+      }
+
+      .footer-brand p {
+        color: rgba(255, 255, 255, 0.7);
+        font-size: 0.95rem;
+        line-height: 1.7;
+        max-width: 300px;
+      }
+
+      .footer-links h4 {
+        font-size: 1rem;
+        font-weight: 600;
+        margin-bottom: 1.5rem;
+        color: white;
+      }
+
+      .footer-links ul {
+        list-style: none;
+      }
+
+      .footer-links li {
+        margin-bottom: 0.75rem;
+      }
+
+      .footer-links a {
+        color: rgba(255, 255, 255, 0.7);
+        text-decoration: none;
+        font-size: 0.9rem;
+        transition: color 0.3s ease;
+      }
+
+      .footer-links a:hover {
+        color: white;
+      }
+
+      .footer-contact p {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        color: rgba(255, 255, 255, 0.7);
+        font-size: 0.9rem;
+        margin-bottom: 0.75rem;
+      }
+
+      .footer-contact svg {
+        width: 18px;
+        height: 18px;
+        color: var(--accent-blue);
+      }
+
+      .footer-bottom {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding-top: 2rem;
+      }
+
+      .footer-bottom p {
+        color: rgba(255, 255, 255, 0.5);
+        font-size: 0.875rem;
+      }
+
+      .social-links {
+        display: flex;
+        gap: 1rem;
+      }
+
+      .social-links a {
+        width: 40px;
+        height: 40px;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.3s ease;
+      }
+
+      .social-links a:hover {
+        background: var(--primary-blue);
+      }
+
+      .social-links svg {
+        width: 20px;
+        height: 20px;
+        color: white;
+      }
+
+      /* Mobile Menu */
+      .mobile-menu-btn {
+        display: none;
+        flex-direction: column;
+        gap: 5px;
+        cursor: pointer;
+        padding: 5px;
+      }
+
+      .mobile-menu-btn span {
+        width: 25px;
+        height: 3px;
+        background: var(--primary-dark);
+        border-radius: 3px;
+        transition: all 0.3s ease;
+      }
+
+      /* Responsive Design */
+      @media (max-width: 1024px) {
+        .about-container {
+          grid-template-columns: 1fr;
+          text-align: center;
+        }
+
+        .hero-content h1 {
+          font-size: 2.75rem;
+        }
+
+        .services-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+
+        .approach-steps {
+          grid-template-columns: repeat(2, 1fr);
+        }
+
+        .step-connector {
+          display: none;
+        }
+
+        .about-image-placeholder {
+          margin: 0 auto;
+          max-width: 400px;
+        }
+
+        .about-features {
+          justify-content: center;
+        }
+
+        .footer-top {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+
+      @media (max-width: 768px) {
+        .navbar {
+          padding: 1rem 5%;
+        }
+
+        .nav-links {
+          display: none;
+          position: absolute;
+          top: 100%;
+          left: 0;
+          right: 0;
+          background: white;
+          flex-direction: column;
+          padding: 1.5rem 5%;
+          gap: 1rem;
+          box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-links.active {
+          display: flex;
+        }
+
+        .nav-cta {
+          display: none;
+        }
+
+        .mobile-menu-btn {
+          display: flex;
+        }
+
+        .hero {
+          padding: 100px 5% 60px;
+        }
+
+        .hero-content h1 {
+          font-size: 2.25rem;
+        }
+
+        .hero-content p {
+          font-size: 1.1rem;
+        }
+
+        .hero-stats {
+          flex-wrap: wrap;
+          gap: 2rem;
+        }
+
+        .services-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .section-header h2 {
+          font-size: 2rem;
+        }
+
+        .about-content h2 {
+          font-size: 2rem;
+        }
+
+        .about-features {
+          grid-template-columns: 1fr;
+        }
+
+        .approach-steps {
+          grid-template-columns: 1fr;
+        }
+
+        .cta h2 {
+          font-size: 1.75rem;
+        }
+
+        .footer-top {
+          grid-template-columns: 1fr;
+          text-align: center;
+        }
+
+        .footer-brand p {
+          margin: 0 auto;
+        }
+
+        .footer-brand .logo {
+          justify-content: center;
+        }
+
+        .footer-bottom {
+          flex-direction: column;
+          gap: 1.5rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Navigation -->
+    <nav class="navbar">
+      <a href="#home" class="logo">
+        <img src="peaq-logo.png" alt="PEAQ" />
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#approach">Our Approach</a></li>
+      </ul>
+      <a href="#contact" class="nav-cta">Get Started</a>
+      <div class="mobile-menu-btn" onclick="toggleMenu()">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+      <div class="hero-container">
+        <div class="hero-content">
+          <h1>Your Journey to Peak Physical Health Starts Here</h1>
+          <p>
+            Experience personalized physiotherapy and wellness programs designed to help you move better, feel stronger, and live life to the fullest.
+          </p>
+          <div class="hero-buttons">
+            <a href="#contact" class="btn-primary">Book Consultation</a>
+            <a href="#services" class="btn-secondary">Explore Services</a>
+          </div>
+          <div class="hero-stats">
+            <div class="stat-item">
+              <div class="stat-number">10K+</div>
+              <div class="stat-label">Patients Treated</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-number">98%</div>
+              <div class="stat-label">Success Rate</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-number">15+</div>
+              <div class="stat-label">Expert Therapists</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="services">
+      <div class="section-container">
+        <div class="section-header">
+          <span class="section-tag">Our Services</span>
+          <h2>Comprehensive Care Solutions</h2>
+          <p>
+            We offer a wide range of specialized treatments and therapies to
+            help you achieve optimal physical health and wellness.
+          </p>
+        </div>
+        <div class="services-grid">
+          <div class="service-card">
+            <div class="service-icon">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M18 20V6a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v14" />
+                <path d="M2 20h20" />
+                <path d="M14 12v.01" />
+              </svg>
+            </div>
+            <h3>Physical Therapy</h3>
+            <p>
+              Evidence-based treatments for pain relief, injury recovery, and
+              improved mobility tailored to your specific condition.
+            </p>
+          </div>
+          <div class="service-card">
+            <div class="service-icon">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
+              </svg>
+            </div>
+            <h3>Sports Rehabilitation</h3>
+            <p>
+              Specialized programs for athletes to recover from injuries and
+              enhance performance through targeted exercises.
+            </p>
+          </div>
+          <div class="service-card">
+            <div class="service-icon">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <circle cx="12" cy="12" r="10" />
+                <path d="M12 6v6l4 2" />
+              </svg>
+            </div>
+            <h3>Chronic Pain Management</h3>
+            <p>
+              Long-term strategies and treatments to manage chronic pain
+              conditions and improve your quality of life.
+            </p>
+          </div>
+          <div class="service-card">
+            <div class="service-icon">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+              </svg>
+            </div>
+            <h3>Post-Surgery Recovery</h3>
+            <p>
+              Comprehensive rehabilitation programs to help you recover faster
+              and regain full function after surgery.
+            </p>
+          </div>
+          <div class="service-card">
+            <div class="service-icon">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <rect x="3" y="3" width="18" height="18" rx="2" />
+                <path d="M3 9h18" />
+                <path d="M9 21V9" />
+              </svg>
+            </div>
+            <h3>Virtual Sessions</h3>
+            <p>
+              Convenient online therapy sessions from the comfort of your home
+              with the same expert care and attention.
+            </p>
+          </div>
+          <div class="service-card">
+            <div class="service-icon">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path
+                  d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"
+                />
+              </svg>
+            </div>
+            <h3>Wellness Programs</h3>
+            <p>
+              Holistic wellness plans combining exercise, nutrition guidance,
+              and lifestyle modifications for overall health.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+      <div class="about-container section-container">
+        <div class="about-image-placeholder">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+            <circle cx="9" cy="7" r="4" />
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+            <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+          </svg>
+          <span>Our Team</span>
+        </div>
+        <div class="about-content">
+          <span class="section-tag">About Us</span>
+          <h2>Your Partners in Health and Recovery</h2>
+          <p>
+            At PEAQ, we believe everyone deserves access to exceptional physical
+            therapy and wellness care. Founded by a team of experienced
+            physiotherapists and healthcare professionals, we're committed to
+            delivering personalized treatment that addresses your unique needs.
+          </p>
+          <p>
+            Our mission is to empower individuals to achieve their peak physical
+            potential through evidence-based care, cutting-edge technology, and
+            compassionate support.
+          </p>
+          <div class="about-features">
+            <div class="about-feature">
+              <div class="about-feature-icon">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                  <polyline points="22 4 12 14.01 9 11.01" />
+                </svg>
+              </div>
+              <div class="about-feature-text">
+                <h4>Certified Experts</h4>
+                <p>Licensed therapists with 10+ years experience</p>
+              </div>
+            </div>
+            <div class="about-feature">
+              <div class="about-feature-icon">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <circle cx="12" cy="12" r="10" />
+                  <line x1="12" y1="8" x2="12" y2="12" />
+                  <line x1="12" y1="16" x2="12.01" y2="16" />
+                </svg>
+              </div>
+              <div class="about-feature-text">
+                <h4>24/7 Support</h4>
+                <p>Always available when you need us</p>
+              </div>
+            </div>
+            <div class="about-feature">
+              <div class="about-feature-icon">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M12 2L2 7l10 5 10-5-10-5z" />
+                  <path d="M2 17l10 5 10-5" />
+                  <path d="M2 12l10 5 10-5" />
+                </svg>
+              </div>
+              <div class="about-feature-text">
+                <h4>Personalized Plans</h4>
+                <p>Treatment tailored to your goals</p>
+              </div>
+            </div>
+            <div class="about-feature">
+              <div class="about-feature-icon">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path
+                    d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"
+                  />
+                </svg>
+              </div>
+              <div class="about-feature-text">
+                <h4>Virtual Options</h4>
+                <p>Care from the comfort of home</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Our Approach Section -->
+    <section class="approach" id="approach">
+      <div class="section-container">
+        <div class="section-header">
+          <span class="section-tag">Our Approach</span>
+          <h2>Your Journey to Recovery</h2>
+          <p>
+            We follow a proven, patient-centered approach to ensure you receive
+            the best possible care and achieve lasting results.
+          </p>
+        </div>
+        <div class="approach-steps">
+          <div class="approach-step">
+            <div class="step-number">1</div>
+            <h3>Initial Consultation</h3>
+            <div class="step-subtitle">Personalized Assessment</div>
+            <p>
+              Begin with a comprehensive evaluation where we listen to your
+              concerns, assess your condition, and understand your goals.
+            </p>
+            <div class="step-connector"></div>
+          </div>
+          <div class="approach-step">
+            <div class="step-number">2</div>
+            <h3>Custom Treatment Plan</h3>
+            <div class="step-subtitle">Evidence-Based Strategy</div>
+            <p>
+              Receive a tailored treatment plan developed using the latest
+              evidence-based practices and designed specifically for your needs.
+            </p>
+            <div class="step-connector"></div>
+          </div>
+          <div class="approach-step">
+            <div class="step-number">3</div>
+            <h3>Active Therapy</h3>
+            <div class="step-subtitle">Guided Sessions</div>
+            <p>
+              Engage in supervised therapy sessions with our expert therapists
+              who guide you through exercises and treatments.
+            </p>
+            <div class="step-connector"></div>
+          </div>
+          <div class="approach-step">
+            <div class="step-number">4</div>
+            <h3>Progress Tracking</h3>
+            <div class="step-subtitle">Continuous Improvement</div>
+            <p>
+              We monitor your progress regularly, adjust your plan as needed,
+              and celebrate your achievements along the way.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta" id="contact">
+      <div class="section-container">
+        <h2>Ready to Start Your Recovery Journey?</h2>
+        <p>
+          Book a free consultation today and take the first step towards a
+          pain-free, healthier life.
+        </p>
+        <a href="#" class="btn-primary">
+          Book Free Consultation
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M5 12h14" />
+            <path d="m12 5 7 7-7 7" />
+          </svg>
+        </a>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="footer-container">
+        <div class="footer-top">
+          <div class="footer-brand">
+            <a href="#home" class="logo">
+              <img src="peaq-logo.png" alt="PEAQ" />
+            </a>
+            <p>
+              Empowering individuals to achieve their peak physical potential
+              through personalized care and evidence-based treatments.
+            </p>
+          </div>
+          <div class="footer-links">
+            <h4>Quick Links</h4>
+            <ul>
+              <li><a href="#home">Home</a></li>
+              <li><a href="#services">Services</a></li>
+              <li><a href="#about">About Us</a></li>
+              <li><a href="#approach">Our Approach</a></li>
+            </ul>
+          </div>
+          <div class="footer-links">
+            <h4>Services</h4>
+            <ul>
+              <li><a href="#services">Physical Therapy</a></li>
+              <li><a href="#services">Sports Rehab</a></li>
+              <li><a href="#services">Pain Management</a></li>
+              <li><a href="#services">Virtual Sessions</a></li>
+            </ul>
+          </div>
+          <div class="footer-links footer-contact">
+            <h4>Contact Us</h4>
+            <p>
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path
+                  d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"
+                />
+              </svg>
+              +1 (555) 123-4567
+            </p>
+            <p>
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path
+                  d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"
+                />
+                <polyline points="22,6 12,13 2,6" />
+              </svg>
+              hello@peaq.com
+            </p>
+            <p>
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <circle cx="12" cy="12" r="10" />
+                <polyline points="12 6 12 12 16 14" />
+              </svg>
+              Mon - Sat: 8AM - 8PM
+            </p>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>&copy; 2025 PEAQ. All rights reserved.</p>
+          <div class="social-links">
+            <a href="#" aria-label="Facebook">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path
+                  d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"
+                />
+              </svg>
+            </a>
+            <a href="#" aria-label="Twitter">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path
+                  d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"
+                />
+              </svg>
+            </a>
+            <a href="#" aria-label="Instagram">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+              </svg>
+            </a>
+            <a href="#" aria-label="LinkedIn">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path
+                  d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"
+                />
+                <rect x="2" y="9" width="4" height="12" />
+                <circle cx="4" cy="4" r="2" />
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      // Mobile menu toggle
+      function toggleMenu() {
+        const navLinks = document.getElementById('navLinks');
+        navLinks.classList.toggle('active');
+      }
+
+      // Smooth scroll for navigation links
+      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+        anchor.addEventListener('click', function (e) {
+          e.preventDefault();
+          const target = document.querySelector(this.getAttribute('href'));
+          if (target) {
+            target.scrollIntoView({
+              behavior: 'smooth',
+              block: 'start',
+            });
+            // Close mobile menu if open
+            document.getElementById('navLinks').classList.remove('active');
+          }
+        });
+      });
+
+      // Navbar background on scroll
+      window.addEventListener('scroll', function () {
+        const navbar = document.querySelector('.navbar');
+        if (window.scrollY > 50) {
+          navbar.style.boxShadow = '0 4px 20px rgba(0, 0, 0, 0.1)';
+        } else {
+          navbar.style.boxShadow = '0 2px 10px rgba(0, 0, 0, 0.05)';
+        }
+      });
+
+      // Netlify Identity Widget
+      if (window.netlifyIdentity) {
+        window.netlifyIdentity.on("init", user => {
+          if (!user) {
+            window.netlifyIdentity.on("login", () => {
+              document.location.href = "/admin/";
+            });
+          }
+        });
+      }
+
+      // Load content from JSON files
+      async function loadContent() {
+        try {
+          // Load Hero content
+          const heroResponse = await fetch('/data/hero.json');
+          const heroData = await heroResponse.json();
+          document.querySelector('.hero-content h1').textContent = heroData.title;
+          document.querySelector('.hero-content p').textContent = heroData.description;
+          document.querySelectorAll('.hero-buttons .btn-primary')[0].textContent = heroData.primaryButtonText;
+          document.querySelectorAll('.hero-buttons .btn-primary')[0].href = heroData.primaryButtonLink;
+          document.querySelector('.hero-buttons .btn-secondary').textContent = heroData.secondaryButtonText;
+          document.querySelector('.hero-buttons .btn-secondary').href = heroData.secondaryButtonLink;
+
+          // Update stats
+          const stats = document.querySelectorAll('.stat-item');
+          heroData.stats.forEach((stat, index) => {
+            if (stats[index]) {
+              stats[index].querySelector('.stat-number').textContent = stat.number;
+              stats[index].querySelector('.stat-label').textContent = stat.label;
+            }
+          });
+
+          // Load Services content
+          const servicesResponse = await fetch('/data/services.json');
+          const servicesData = await servicesResponse.json();
+          document.querySelector('#services .section-tag').textContent = servicesData.sectionTag;
+          document.querySelector('#services .section-header h2').textContent = servicesData.title;
+          document.querySelector('#services .section-header p').textContent = servicesData.description;
+
+          // Update service cards
+          const serviceCards = document.querySelectorAll('.service-card');
+          servicesData.items.forEach((service, index) => {
+            if (serviceCards[index]) {
+              serviceCards[index].querySelector('.service-icon').textContent = service.icon;
+              serviceCards[index].querySelector('h3').textContent = service.title;
+              serviceCards[index].querySelector('p').textContent = service.description;
+            }
+          });
+
+          // Load About content
+          const aboutResponse = await fetch('/data/about.json');
+          const aboutData = await aboutResponse.json();
+          document.querySelector('#about .section-tag').textContent = aboutData.sectionTag;
+          document.querySelector('#about .about-content h2').textContent = aboutData.title;
+          const aboutParagraphs = document.querySelectorAll('#about .about-content > p');
+          aboutParagraphs[0].textContent = aboutData.paragraph1;
+          aboutParagraphs[1].textContent = aboutData.paragraph2;
+
+          // Update about features
+          const aboutFeatures = document.querySelectorAll('.about-feature');
+          aboutData.features.forEach((feature, index) => {
+            if (aboutFeatures[index]) {
+              aboutFeatures[index].querySelector('h4').textContent = feature.title;
+              aboutFeatures[index].querySelector('p').textContent = feature.description;
+            }
+          });
+
+          // Load Approach content
+          const approachResponse = await fetch('/data/approach.json');
+          const approachData = await approachResponse.json();
+          document.querySelector('#approach .section-tag').textContent = approachData.sectionTag;
+          document.querySelector('#approach .section-header h2').textContent = approachData.title;
+          document.querySelector('#approach .section-header p').textContent = approachData.description;
+
+          // Update approach steps
+          const approachSteps = document.querySelectorAll('.approach-step');
+          approachData.steps.forEach((step, index) => {
+            if (approachSteps[index]) {
+              approachSteps[index].querySelector('.step-number').textContent = step.number;
+              approachSteps[index].querySelector('h3').textContent = step.title;
+              approachSteps[index].querySelector('.step-subtitle').textContent = step.subtitle;
+              approachSteps[index].querySelector('p').textContent = step.description;
+            }
+          });
+
+          // Load CTA content
+          const ctaResponse = await fetch('/data/cta.json');
+          const ctaData = await ctaResponse.json();
+          document.querySelector('#contact h2').textContent = ctaData.title;
+          document.querySelector('#contact .section-container > p').textContent = ctaData.description;
+          document.querySelector('#contact .btn-primary').textContent = ctaData.buttonText;
+          document.querySelector('#contact .btn-primary').href = ctaData.buttonLink;
+
+          // Load Contact content
+          const contactResponse = await fetch('/data/contact.json');
+          const contactData = await contactResponse.json();
+          const contactItems = document.querySelectorAll('.footer-contact p');
+          if (contactItems[0]) contactItems[0].innerHTML = contactItems[0].innerHTML.replace(/\+1 \(555\) 123-4567/, contactData.phone);
+          if (contactItems[1]) contactItems[1].innerHTML = contactItems[1].innerHTML.replace(/hello@peaq\.com/, contactData.email);
+          if (contactItems[2]) contactItems[2].innerHTML = contactItems[2].innerHTML.replace(/Mon - Sat: 8AM - 8PM/, contactData.hours);
+
+        } catch (error) {
+          console.error('Error loading content:', error);
+        }
+      }
+
+      // Load content when page loads
+      document.addEventListener('DOMContentLoaded', loadContent);
+    </script>
+  </body>
+</html>
